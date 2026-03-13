@@ -3,80 +3,83 @@
 <head>
 <meta charset="UTF-8" />
 <title>Otto AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 body{
-margin:0;
-font-family:'Poppins',sans-serif;
-background:linear-gradient(135deg,#667eea,#764ba2);
-height:100vh;
+background:#0f172a;
+font-family:sans-serif;
+color:white;
 display:flex;
 justify-content:center;
 align-items:center;
+height:100vh;
+margin:0;
 }
 
-.chat-container{
+.chatbox{
 width:90%;
-max-width:500px;
-background:rgba(255,255,255,0.1);
-backdrop-filter:blur(15px);
-padding:20px;
-border-radius:20px;
-box-shadow:0 10px 40px rgba(0,0,0,0.3);
+max-width:400px;
+background:#1e293b;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+display:flex;
+flex-direction:column;
+overflow:hidden;
 }
 
-h1{
+.header{
+background:#38bdf8;
+padding:15px;
+font-size:18px;
 text-align:center;
-color:white;
-margin:0 0 15px 0;
+font-weight:bold;
+color:#0f172a;
 }
 
-#chatbox{
-height:300px;
+.messages{
+height:350px;
 overflow-y:auto;
-margin-bottom:10px;
+padding:10px;
 }
 
 .user{
-background:#4facfe;
-color:white;
-padding:10px;
-margin:5px;
+background:#38bdf8;
+padding:8px;
+margin:6px;
 border-radius:10px;
 text-align:right;
+color:#0f172a;
 }
 
 .bot{
-background:white;
-color:#333;
-padding:10px;
-margin:5px;
+background:#334155;
+padding:8px;
+margin:6px;
 border-radius:10px;
+text-align:left;
 }
 
 .input-area{
 display:flex;
-gap:8px;
+border-top:1px solid #475569;
 }
 
 input{
 flex:1;
 padding:10px;
-border-radius:20px;
 border:none;
 outline:none;
+background:#0f172a;
+color:white;
 }
 
 button{
-padding:10px 15px;
+background:#38bdf8;
 border:none;
-border-radius:20px;
-background:#ff7eb3;
-color:white;
+padding:10px;
 cursor:pointer;
-font-family:'Poppins',sans-serif;
-font-weight:600;
+font-weight:bold;
+color:#0f172a;
 }
 </style>
 
@@ -84,11 +87,13 @@ font-weight:600;
 
 <body>
 
-<div class="chat-container">
+<div class="chatbox">
 
-<h1>Otto AI 🤖</h1>
+<div class="header">
+Otto AI 🤖
+</div>
 
-<div id="chatbox"></div>
+<div class="messages" id="chat"></div>
 
 <div class="input-area">
 <input id="msg" placeholder="Ask Otto AI..." onkeydown="if(event.key==='Enter') send()">
@@ -117,15 +122,15 @@ async function send() {
   if (!msg) return;
   input.value = "";
 
-  const chatbox = document.getElementById("chatbox");
+  const chat = document.getElementById("chat");
 
-  chatbox.innerHTML += `<div class="user">${msg}</div>`;
+  chat.innerHTML += `<div class="user">${msg}</div>`;
 
   const botDiv = document.createElement("div");
   botDiv.className = "bot";
   botDiv.textContent = "Thinking... 🤔";
-  chatbox.appendChild(botDiv);
-  chatbox.scrollTop = chatbox.scrollHeight;
+  chat.appendChild(botDiv);
+  chat.scrollTop = chat.scrollHeight;
 
   if (!conversationId) {
     conversationId = await getOrCreateConversation(msg.slice(0, 50));
@@ -156,7 +161,7 @@ async function send() {
             if (data.content) {
               fullText += data.content;
               botDiv.textContent = fullText;
-              chatbox.scrollTop = chatbox.scrollHeight;
+              chat.scrollTop = chat.scrollHeight;
             }
           } catch {}
         }
@@ -166,7 +171,7 @@ async function send() {
     botDiv.textContent = "Sorry, something went wrong. Please try again.";
   }
 
-  chatbox.scrollTop = chatbox.scrollHeight;
+  chat.scrollTop = chat.scrollHeight;
 }
 
 </script>
