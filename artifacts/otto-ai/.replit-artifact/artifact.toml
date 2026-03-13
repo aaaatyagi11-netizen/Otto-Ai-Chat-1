@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Otto AI"
+version = "1.0.0"
+id = "artifacts/otto-ai"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 22905
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/otto-ai run dev"
+
+[services.env]
+PORT = "22905"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/otto-ai", "run", "build"]
+publicDir = "artifacts/otto-ai/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

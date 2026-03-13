@@ -1,0 +1,16 @@
+packages:
+  "react-markdown": "Render markdown responses from the AI"
+  "remark-gfm": "Support tables, lists, and other GitHub Flavored Markdown features"
+  "framer-motion": "Smooth animations for message entry and page transitions"
+  "date-fns": "Formatting timestamps for the conversation list"
+  "clsx": "Utility for conditionally joining classNames"
+  "tailwind-merge": "Utility to merge tailwind classes safely"
+
+images:
+  - path: "artifacts/otto-ai/public/images/otto-logo.png"
+    description: "A sleek, minimal, abstract geometric logo for an AI assistant named Otto. Dark background, glowing electric indigo and purple accents. Professional, modern tech aesthetic."
+    aspect_ratio: "1:1"
+
+notes:
+  - The application relies on the generated @workspace/api-client-react hooks for most CRUD operations.
+  - Streaming uses standard fetch to handle SSE events directly as Orval does not support SSE natively.
